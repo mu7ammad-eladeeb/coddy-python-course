@@ -3536,3 +3536,298 @@ The pattern uses two formulas:
 - **Positions in each row:** `2 * (rows - i) - 1`
 
 The leading spaces increase by one while the number of positions decreases by two. The two conditions ensure that only the left and right edges contain stars, creating the hollow downward pyramid.
+
+
+## Hollow Diamond Pattern
+
+### Challenge
+
+**Easy**
+
+Write a program that prints a **Hollow Diamond pattern** of stars as shown below. The pattern consists of 9 rows and 9 columns.
+
+### Expected Output Pattern
+
+```text
+    *
+   * *
+  *   *
+ *     *
+*       *
+ *     *
+  *   *
+   * *
+    *
+```
+
+### Solution 1 — Using Two Separate Loops
+
+```python
+n = 5
+
+# Upper part of the diamond
+for i in range(n):
+    # Print leading spaces
+    for j in range(n - i - 1):
+        print(" ", end="")
+
+    # Print stars and spaces
+    for j in range(2 * i + 1):
+        if j == 0 or j == 2 * i:
+            print("*", end="")
+        else:
+            print(" ", end="")
+
+    print()
+
+# Lower part of the diamond
+for i in range(n - 2, -1, -1):
+    # Print leading spaces
+    for j in range(n - i - 1):
+        print(" ", end="")
+
+    # Print stars and spaces
+    for j in range(2 * i + 1):
+        if j == 0 or j == 2 * i:
+            print("*", end="")
+        else:
+            print(" ", end="")
+
+    print()
+```
+
+### Explanation
+
+**1. Set the number of rows**
+
+```python
+n = 5
+```
+
+We use `n = 5` because the diamond has 9 rows in total:
+
+- 5 rows in the upper part, including the middle row.
+- 4 rows in the lower part.
+
+**2. Print the upper part**
+
+```python
+for i in range(n):
+```
+
+The outer loop runs 5 times, with `i` going from `0` to `4`.
+
+**3. Print leading spaces**
+
+```python
+for j in range(n - i - 1):
+    print(" ", end="")
+```
+
+This formula calculates the number of leading spaces needed to center each row.
+
+| Row (`i`) | Leading spaces |
+|---|---:|
+| 0 | 4 |
+| 1 | 3 |
+| 2 | 2 |
+| 3 | 1 |
+| 4 | 0 |
+
+The number of leading spaces decreases by one on each row.
+
+**4. Print stars and spaces**
+
+```python
+for j in range(2 * i + 1):
+    if j == 0 or j == 2 * i:
+        print("*", end="")
+    else:
+        print(" ", end="")
+```
+
+The formula `2 * i + 1` determines the number of positions in each row.
+
+| Row (`i`) | Positions |
+|---|---:|
+| 0 | 1 |
+| 1 | 3 |
+| 2 | 5 |
+| 3 | 7 |
+| 4 | 9 |
+
+The conditions determine where to print stars:
+
+- `j == 0`: Prints a star at the left edge.
+- `j == 2 * i`: Prints a star at the right edge.
+- Otherwise: Prints a space to keep the diamond hollow.
+
+**5. Print the lower part**
+
+```python
+for i in range(n - 2, -1, -1):
+```
+
+This loop prints the lower half of the diamond in reverse order.
+
+For `n = 5`, the values of `i` are:
+
+```text
+3, 2, 1, 0
+```
+
+We start from `n - 2` instead of `n - 1` because the middle row has already been printed by the upper loop. This prevents printing it twice.
+
+We use the same leading-space and star-printing logic from the upper part.
+
+**6. Move to the next row**
+
+```python
+print()
+```
+
+After printing each row, `print()` moves the cursor to the beginning of the next line.
+
+---
+
+### Solution 2 — Using One Loop
+
+```python
+size = 9
+mid = size // 2
+
+for i in range(size):
+    r = i if i <= mid else size - 1 - i
+
+    # Print leading spaces
+    for _ in range(mid - r):
+        print(" ", end="")
+
+    # Print stars and spaces
+    for j in range(2 * r + 1):
+        if j == 0 or j == 2 * r:
+            print("*", end="")
+        else:
+            print(" ", end="")
+
+    print()
+```
+
+### Explanation
+
+**1. Set the size and calculate the middle index**
+
+```python
+size = 9
+mid = size // 2
+```
+
+- `size` represents the total number of rows and columns.
+- `mid` calculates the middle index using integer division.
+
+For `size = 9`, `mid` equals `4`.
+
+**2. Loop through all rows**
+
+```python
+for i in range(size):
+```
+
+Instead of using separate loops for the upper and lower parts, this loop handles all 9 rows.
+
+The value of `i` goes from `0` to `8`.
+
+**3. Calculate the current row's distance from the middle**
+
+```python
+r = i if i <= mid else size - 1 - i
+```
+
+This is the most important part of this solution.
+
+The variable `r` represents the row's position relative to the middle of the diamond.
+
+- If `i <= mid`, `r = i`.
+- Otherwise, `r = size - 1 - i`.
+
+This makes `r` increase until the middle row and then decrease.
+
+For `size = 9`, the values are:
+
+| Row (`i`) | Calculation | `r` |
+|---|---|---:|
+| 0 | `0` | 0 |
+| 1 | `1` | 1 |
+| 2 | `2` | 2 |
+| 3 | `3` | 3 |
+| 4 | `4` | 4 |
+| 5 | `9 - 1 - 5` | 3 |
+| 6 | `9 - 1 - 6` | 2 |
+| 7 | `9 - 1 - 7` | 1 |
+| 8 | `9 - 1 - 8` | 0 |
+
+So, `r` follows this sequence:
+
+```text
+0, 1, 2, 3, 4, 3, 2, 1, 0
+```
+
+This allows one loop to create both halves of the diamond.
+
+**4. Print leading spaces**
+
+```python
+for _ in range(mid - r):
+    print(" ", end="")
+```
+
+The number of leading spaces depends on the difference between `mid` and `r`.
+
+| `r` | Leading spaces (`mid - r`) |
+|---:|---:|
+| 0 | 4 |
+| 1 | 3 |
+| 2 | 2 |
+| 3 | 1 |
+| 4 | 0 |
+| 3 | 1 |
+| 2 | 2 |
+| 1 | 3 |
+| 0 | 4 |
+
+The underscore (`_`) is used because we don't need the loop variable itself. We only need to repeat the printing operation.
+
+**5. Print stars and spaces**
+
+```python
+for j in range(2 * r + 1):
+    if j == 0 or j == 2 * r:
+        print("*", end="")
+    else:
+        print(" ", end="")
+```
+
+The formula `2 * r + 1` determines the number of positions in the current row.
+
+- `j == 0`: Prints a star at the left edge.
+- `j == 2 * r`: Prints a star at the right edge.
+- Otherwise: Prints a space to keep the diamond hollow.
+
+Because `r` increases and then decreases, the number of positions also increases and then decreases.
+
+**6. Move to the next row**
+
+```python
+print()
+```
+
+After printing each row, `print()` moves the cursor to the beginning of the next line.
+
+### Key Takeaway
+
+Both solutions produce the same hollow diamond, but they approach the problem differently:
+
+- **Solution 1:** Uses two separate loops to print the upper and lower parts.
+- **Solution 2:** Uses one loop and calculates the current distance from the middle using `r`.
+
+The second solution avoids repeating the same printing logic twice. Its key idea is making `r` increase toward the middle and decrease afterward.
