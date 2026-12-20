@@ -656,6 +656,19 @@ Python 2.3, released in July 2003, introduced the `datetime` module into the sta
 
 **Source:** docs.python.org (Added details by Gemini AI)
 
+## 2008
+
+### **JSON Joins the Library: Native Data Interchange in Python**
+
+Python 2.6, released in October 2008, added the `json` module directly into the standard library, adopting the popular external `simplejson` package originally written by Bob Ippolito. As lightweight REST APIs and Ajax-driven web applications rapidly overtook heavier XML-based protocols, having native JSON parsing and serialization became essential. With a single `import json`, Python developers could effortlessly convert JSON strings into native Python dictionaries, lists, and primitives—and serialize them back—without relying on third-party dependencies.
+
+* **`json` Module:** A built-in Python standard library module for encoding (serializing) Python objects into JSON strings and decoding (deserializing) JSON data back into Python data structures.
+* **`simplejson`:** The fast, extensible, third-party Python JSON encoder/decoder created by Bob Ippolito that served as the direct upstream basis for Python's built-in `json` module.
+* **JSON (JavaScript Object Notation):** A lightweight, language-independent, human-readable text format for storing and transporting structured data as key-value pairs and ordered lists.
+* **Serialization / Deserialization:** The bidirectional process of converting in-memory data structures into a storable or transmittable format (`json.dumps` / `json.dump`) and reconstructing them back into program objects (`json.loads` / `json.load`).
+
+**Source:** docs.python.org (Added details by Gemini AI)
+
 ## 2012
 
 ### **`venv`: Isolated Virtual Environments in Python**
