@@ -723,6 +723,19 @@ In 2008, developer Ian Bicking—creator of `virtualenv`—released an open-sour
 
 **Source:** en.wikipedia.org (Added details by Gemini AI)
 
+## 2020
+
+### **Project Metadata in One Place: Standardizing `pyproject.toml` With PEP 621**
+
+Created in 2020, PEP 621 defined a single, standardized `[project]` table inside `pyproject.toml` for storing core Python package metadata. Before this proposal, developers had to maintain tool-specific configuration files—such as `setup.py`, `setup.cfg`, or custom sections for Poetry and Flit—resulting in fragmented ecosystems and duplicated information. By placing universal fields like `name`, `version`, `description`, `dependencies`, and `requires-python` in one canonical location, PEP 621 allowed different build backends, packaging utilities, and editors to read the exact same project definition.
+
+* **PEP 621 (Storing project metadata in `pyproject.toml`):** The Python Enhancement Proposal authored by Brett Cannon, Dustin Ingram, Paul Ganssle, Pradyun Gedam, and others that standardized core package metadata across the Python packaging ecosystem.
+* **`[project]` Table:** The designated section within `pyproject.toml` that declares standard, tool-agnostic metadata fields required for building and distributing Python packages.
+* **`pyproject.toml`:** The unified TOML configuration file (originally introduced in PEP 518) used by modern Python projects to specify build-system requirements, packaging metadata, and developer tool settings in one place.
+* **Build Backend:** A packaging tool (such as `setuptools`, `Hatchling`, `Flit`, or `Poetry`) responsible for turning a Python project's source tree into distributable artifacts like wheels and source distributions using the standardized metadata.
+
+**Source:** peps.python.org (Added details by Gemini AI)
+
 # Other Pythons
 
 ## 1999
