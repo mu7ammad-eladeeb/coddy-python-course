@@ -643,6 +643,19 @@ Python 2.1, released in April 2001, brought built-in testing frameworks directly
 
 **Source:** docs.python.org (Added details by Gemini AI)
 
+## 2002
+
+### **Timsort: Real-World Sorting Engineered for Python**
+
+In 2002, Tim Peters designed and implemented Timsort specifically for Python's built-in `list.sort()` and `sorted()` functions, replacing the previous samplesort implementation. Recognizing that real-world data is rarely completely random and often contains pre-existing ordered sequences ("runs"), Timsort inspects the input to exploit that natural order. By cleverly combining the strengths of merge sort (for scaling cleanly on large datasets) and insertion sort (for blazing speed on small arrays), Timsort became so effective and reliable that it was later adopted as the standard sorting algorithm in Java SE 7, Android, Rust, Swift, and V8 (JavaScript).
+
+* **Timsort:** A hybrid, stable sorting algorithm derived from merge sort and insertion sort, engineered to perform exceptionally well on many kinds of real-world data with existing ordered patterns.
+* **Tim Peters:** A longtime Python core developer and influential contributor, also widely known for authoring *The Zen of Python* (PEP 20) and the `doctest` module.
+* **Hybrid Sorting:** An algorithm design strategy that combines two or more sorting techniques—here using binary insertion sort on small segments (called `minrun`) and merging those runs together with an adaptive merge sort.
+* **Stable Sort:** A sorting algorithm that preserves the relative order of records with equal keys, guaranteeing that two elements comparing equal appear in the same order in the sorted output as they did in the input.
+
+**Source:** en.wikipedia.org (Added details by Gemini AI)
+
 ## 2003
 
 ### **The `datetime` Module: Native Date and Time Handling**
