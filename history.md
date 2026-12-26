@@ -776,3 +776,16 @@ In 2007, following significant research and development funding from the Europea
 * **Meta-Tracing JIT:** The specialized compiler architecture used by PyPy, which traces the execution of the interpreter loop rather than individual user programs to automatically generate runtime optimizations.
 
 **Source:** en.wikipedia.org (Added details by Gemini AI)
+
+## 2012
+
+### **Numba: Just-In-Time Speed for Numerical Python**
+
+In 2012, Travis Oliphant—the creator of NumPy—launched Numba, an open-source just-in-time (JIT) compiler designed to accelerate numerical and scientific Python code. By leveraging the LLVM compiler infrastructure, Numba translates subsets of Python and NumPy functions directly into optimized native machine code at runtime. Its signature design makes high-performance computing remarkably accessible: developers can frequently achieve C- or Fortran-like execution speeds simply by adding a single `@jit` or `@njit` decorator above an existing Python function, without rewriting code in another language.
+
+* **Numba:** An open-source, LLVM-based JIT compiler that optimizes numerical, array-oriented Python functions into fast machine code for CPUs and GPUs.
+* **Travis Oliphant:** The American data scientist and software engineer who created NumPy, co-founded SciPy, and started Numba (through Continuum Analytics, now Anaconda) to close the performance gap between Python and compiled languages.
+* **LLVM (Low Level Virtual Machine):** A modular compiler and toolchain infrastructure that Numba uses under the hood to generate highly optimized machine code tailored to the host processor's architecture.
+* **Python Decorator (`@jit` / `@njit`):** A syntactic feature in Python that wraps a function to modify its behavior—in Numba's case, instructing the compiler to intercept calls to the function, analyze its argument types, and compile it into native instructions.
+
+**Source:** en.wikipedia.org (Added details by Gemini AI)
